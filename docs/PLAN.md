@@ -39,7 +39,7 @@ Logged-out visitors see nothing. Roles are changed only in the Supabase dashboar
 Login, Dashboard, Customers, Customer details, Contracts, Contract details, Schedule, Renewals, Team (admin), My Visits (technician)
 
 ## Phases
-- [ ] 0. Setup (a page opens locally; Supabase account and project exist)
+- [x] 0. Setup (a page opens locally; Supabase account and project exist)
 - [ ] 1. Login and the three roles
 - [ ] 2. Customers, properties, equipment
 - [ ] 3. Contracts and automatic visit creation
