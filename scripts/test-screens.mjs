@@ -1,0 +1,58 @@
+// Logs in as each role and requests every screen. Needs "npm run dev" running.
+import { createServerClient } from "@supabase/ssr";
+import { accounts, check, finish, key, url } from "./helpers.mjs";
+
+const app = process.env.APP_URL ?? "http://localhost:3000";
+const allowed = {
+  admin: ["dashboard", "customers", "contracts", "schedule", "renewals", "team"],
+  office: ["dashboard", "customers", "contracts", "schedule", "renewals"],
+  technician: ["my-visits"],
+};
+const all = [...allowed.admin, "my-visits"];
+
+async function get(path, cookie = "") {
+  const res = await fetch(app + path, { headers: { cookie }, redirect: "manual" });
+  const location = res.headers.get("location");
+  return { status: res.status, to: location && new URL(location, app).pathname, html: await res.text() };
+}
+
+// Log in the same way the app does, keeping the cookies in memory.
+async function cookieFor(account) {
+  const jar = new Map();
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll: () => [...jar].map(([name, value]) => ({ name, value })),
+      setAll: (list) => list.forEach(({ name, value }) => jar.set(name, value)),
+    },
+  });
+  const { error } = await supabase.auth.signInWithPassword(account);
+  if (error) return null;
+  await new Promise((resolve) => setTimeout(resolve, 100)); // let cookies be saved
+  return [...jar].map(([name, value]) => `${name}=${value}`).join("; ");
+}
+
+console.log("-- logged out");
+for (const path of ["/", ...all.map((s) => `/${s}`)]) {
+  const res = await get(path);
+  check(`${path} sends you to login`, res.status === 307 && res.to === "/login", `${res.status} ${res.to}`);
+}
+
+for (const [role, account] of Object.entries(accounts)) {
+  console.log(`\n-- ${role}`);
+  const cookie = await cookieFor(account);
+  check(`${role} can log in`, Boolean(cookie));
+  if (!cookie) continue;
+  const home = `/${allowed[role][0]}`;
+  for (const section of all) {
+    const res = await get(`/${section}`, cookie);
+    if (allowed[role].includes(section)) {
+      check(`can open /${section}`, res.status === 200, `${res.status} ${res.to}`);
+    } else {
+      check(`blocked from /${section}`, res.status === 307 && res.to === home, `${res.status} ${res.to}`);
+    }
+  }
+  const { html } = await get(home, cookie);
+  const menu = all.filter((s) => html.includes(`href="/${s}"`));
+  check("menu shows only this role's sections", menu.join() === allowed[role].join(), menu.join());
+}
+finish();
