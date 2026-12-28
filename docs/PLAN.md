@@ -40,7 +40,7 @@ Login, Dashboard, Customers, Customer details, Contracts, Contract details, Sche
 
 ## Phases
 - [x] 0. Setup (a page opens locally; Supabase account and project exist)
-- [ ] 1. Login and the three roles
+- [x] 1. Login and the three roles
 - [ ] 2. Customers, properties, equipment
 - [ ] 3. Contracts and automatic visit creation
 - [ ] 4. Schedule and My Visits
