@@ -51,6 +51,15 @@ for (const [role, account] of Object.entries(accounts)) {
       check(`blocked from /${section}`, res.status === 307 && res.to === home, `${res.status} ${res.to}`);
     }
   }
+  // A single customer's page, using a demo customer.
+  const page = await get("/customers/c0000000-0000-4000-8000-000000000001", cookie);
+  if (role === "technician") {
+    check("blocked from a customer page", page.status === 307 && page.to === home, `${page.status} ${page.to}`);
+    check("customer name is not sent", !page.html.includes("Jordan Rivera"));
+  } else {
+    check("can open a customer page", page.status === 200 && page.html.includes("Jordan Rivera"), `${page.status}`);
+    check(`delete button ${role === "admin" ? "shown" : "hidden"}`, page.html.includes("Delete customer") === (role === "admin"));
+  }
   const { html } = await get(home, cookie);
   const menu = all.filter((s) => html.includes(`href="/${s}"`));
   check("menu shows only this role's sections", menu.join() === allowed[role].join(), menu.join());

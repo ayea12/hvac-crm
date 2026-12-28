@@ -17,6 +17,10 @@ Built with Next.js, TypeScript, Tailwind and Supabase. **All data is invented.**
 3. Under Authentication > Users, create `admin@example.com`, `office@example.com` and `technician@example.com` (tick Auto Confirm User).
 4. Run `supabase/demo/001_demo_profiles.sql` in the SQL Editor.
 
+## Set up customers
+
+Run `supabase/migrations/002_customers.sql`, then `supabase/demo/002_demo_customers.sql`, in the SQL Editor.
+
 ## Test the access rules
 
 Copy `.env.test.example` to `.env.test.local` and add the demo passwords. Then:
