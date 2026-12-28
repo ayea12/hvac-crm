@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { requireRole } from "@/lib/auth";
+import { money, shownStatus, type ContractStatus } from "@/lib/contracts";
 import { createClient } from "@/lib/supabase/server";
 import { addRecord, deleteRecord, updateRecord } from "../actions";
 import { CustomerFields, EquipmentFields, PropertyFields, type Customer, type Property } from "../fields";
@@ -32,6 +34,13 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
   const customer = data as unknown as Customer & { properties: Property[] };
   const isAdmin = user.role === "admin";
 
+  const { data: contracts, error: contractError } = await supabase
+    .from("contracts")
+    .select("id, start_date, end_date, price, status")
+    .eq("customer_id", id)
+    .order("start_date", { ascending: false });
+  if (contractError) throw new Error(`Could not load contracts: ${contractError.message}`);
+
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-2">
@@ -46,6 +55,21 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
             <ActionForm action={deleteRecord.bind(null, "customers", customer.id)} submitLabel="Delete customer" confirmMessage="Delete this customer?" danger />
           )}
         </Toggle>
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="text-xl font-semibold">Contracts</h2>
+        <ul className="list-disc pl-5">
+          {contracts.map((k) => (
+            <li key={k.id}>
+              <Link href={`/contracts/${k.id}`} className="underline">
+                {k.start_date} to {k.end_date}
+              </Link>
+              {" "}· {shownStatus(k.status as ContractStatus, k.end_date)} · {money(k.price)}
+            </li>
+          ))}
+        </ul>
+        <Link href={`/contracts/new?customer=${customer.id}`} className="underline">New contract</Link>
       </section>
 
       <h2 className="text-xl font-semibold">Properties</h2>

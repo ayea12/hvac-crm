@@ -64,7 +64,7 @@ export async function deleteRecord(table: Table, id: string, previous: FormState
   const { data, error } = await supabase.from(table).delete().eq("id", id).select("id");
   // Something else still points at this row. The code depends on the
   // Postgres version.
-  if (error?.code === "23503" || error?.code === "23001") return failed(previous, "Delete the items inside it first.");
+  if (error?.code === "23503" || error?.code === "23001") return failed(previous, "Still in use. Remove its properties, equipment or contracts first.");
   if (error || !data.length) return failed(previous, "Could not delete.");
   if (table === "customers") redirect("/customers");
   refresh();

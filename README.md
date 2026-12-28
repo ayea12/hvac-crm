@@ -21,6 +21,10 @@ Built with Next.js, TypeScript, Tailwind and Supabase. **All data is invented.**
 
 Run `supabase/migrations/002_customers.sql`, then `supabase/demo/002_demo_customers.sql`, in the SQL Editor.
 
+## Set up contracts
+
+Run `supabase/migrations/003_contracts.sql`, then `supabase/demo/003_demo_contracts.sql`, in the SQL Editor.
+
 ## Test the access rules
 
 Copy `.env.test.example` to `.env.test.local` and add the demo passwords. Then:
