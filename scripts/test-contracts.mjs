@@ -101,7 +101,7 @@ try {
     const gone = await client.from("contracts").delete().eq("id", contract.id).select("id");
     check("cannot delete an active contract", gone.data?.length === 0);
     refused("cannot add a visit directly", await client.from("visits").insert(newVisit(contract)));
-    refused("cannot change a visit directly", await client.from("visits").update({ status: "completed" }).eq("contract_id", contract.id));
+    refused("cannot move visits to another contract", await client.from("visits").update({ contract_id: nobody }).eq("contract_id", contract.id));
     refused("cannot delete a visit directly", await client.from("visits").delete().eq("contract_id", contract.id));
 
     const cancelled = await client.rpc("cancel_contract", { p_contract_id: contract.id });
@@ -129,14 +129,17 @@ try {
   const hidden = await draft(admin);
   const running = await draft(admin);
   await admin.rpc("activate_contract", { p_contract_id: running.id });
-  for (const table of ["contracts", "contract_properties", "visits"]) {
+  const unassigned = await technician.from("visits").select("id").eq("contract_id", running.id);
+  check("sees none of the unassigned visits", unassigned.data?.length === 0);
+  for (const table of ["contracts", "contract_properties"]) {
     const all = await technician.from(table).select("*");
     check(`sees no ${table}`, !all.error && all.data.length === 0, all.error?.message ?? `saw ${all.data?.length}`);
   }
   refused("cannot add a contract", await technician.from("contracts").insert(values));
   refused("cannot cover a property", await technician.from("contract_properties").insert(link(hidden, first)));
   refused("cannot add a visit", await technician.from("visits").insert(newVisit(running)));
-  refused("cannot change a visit", await technician.from("visits").update({ notes: "x" }).eq("contract_id", running.id));
+  const poke = await technician.from("visits").update({ notes: "x" }).eq("contract_id", running.id).select("id");
+  check("cannot change a visit", poke.data?.length === 0);
   const edit = await technician.from("contracts").update({ price: 1 }).eq("id", hidden.id).select("id");
   check("cannot edit a contract", edit.data?.length === 0);
   const unlink = await technician.from("contract_properties").delete().eq("contract_id", hidden.id).select();

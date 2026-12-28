@@ -25,6 +25,11 @@ Run `supabase/migrations/002_customers.sql`, then `supabase/demo/002_demo_custom
 
 Run `supabase/migrations/003_contracts.sql`, then `supabase/demo/003_demo_contracts.sql`, in the SQL Editor.
 
+## Set up visits
+
+1. Create `technician2@example.com` under Authentication > Users (tick Auto Confirm User).
+2. Run `supabase/migrations/004_visits.sql`, then `supabase/demo/004_demo_visits.sql`, in the SQL Editor.
+
 ## Test the access rules
 
 Copy `.env.test.example` to `.env.test.local` and add the demo passwords. Then:

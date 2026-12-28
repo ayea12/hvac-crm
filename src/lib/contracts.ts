@@ -16,3 +16,10 @@ export function money(amount: number) {
 export function isId(value: string) {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 }
+
+export type VisitStatus = "planned" | "scheduled" | "completed" | "missed" | "cancelled";
+
+// A visit that should have happened by now but is still open.
+export function shownVisitStatus(status: VisitStatus, date: string) {
+  return (status === "planned" || status === "scheduled") && date < today() ? "overdue" : status;
+}

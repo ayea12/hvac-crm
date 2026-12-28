@@ -74,8 +74,6 @@ try {
 
       console.log("\n-- technician");
       for (const table of tables) {
-        const all = await technician.from(table).select("*");
-        check(`sees no ${table}`, !all.error && all.data.length === 0, all.error?.message ?? `saw ${all.data?.length}`);
         const one = await technician.from(table).select("id").eq("id", ids[table]);
         check(`asking for one of ${table} by id returns nothing`, one.data?.length === 0);
         const add = await technician.from(table).insert(sample[table](ids));
@@ -86,7 +84,7 @@ try {
         check(`cannot change ${table}`, !edit.data?.length && after.data?.[column[table]] === `${MARK} edited`);
         check(`cannot delete from ${table}`, !del.data?.length && Boolean(after.data));
       }
-      const nested = await technician.from("customers").select("*, properties(*, equipment(*))");
+      const nested = await technician.from("customers").select("*, properties(*, equipment(*))").eq("id", ids.customers);
       check("combined request returns nothing", nested.data?.length === 0);
     } else {
       const early = await admin.from("customers").delete().eq("id", ids.customers);

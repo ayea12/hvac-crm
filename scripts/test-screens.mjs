@@ -1,6 +1,7 @@
 // Logs in as each role and requests every screen. Needs "npm run dev" running.
 import { createServerClient } from "@supabase/ssr";
-import { accounts, check, finish, key, url } from "./helpers.mjs";
+import { createClient } from "@supabase/supabase-js";
+import { accounts, check, finish, key, secondTechnician, url } from "./helpers.mjs";
 
 const app = process.env.APP_URL ?? "http://localhost:3000";
 const allowed = {
@@ -73,5 +74,31 @@ for (const [role, account] of Object.entries(accounts)) {
   const { html } = await get(home, cookie);
   const menu = all.filter((s) => html.includes(`href="/${s}"`));
   check("menu shows only this role's sections", menu.join() === allowed[role].join(), menu.join());
+}
+console.log("\n-- technician visit pages");
+const second = secondTechnician();
+const logins = [accounts.technician, second, accounts.office];
+const visitIds = [];
+for (const account of logins.slice(0, 2)) {
+  const client = createClient(url, key, { auth: { persistSession: false } });
+  await client.auth.signInWithPassword(account);
+  const { data } = await client.from("visits").select("id").eq("status", "scheduled").limit(1);
+  visitIds.push(data?.[0]?.id);
+  await client.auth.signOut({ scope: "local" });
+}
+check("both technicians have an upcoming visit", visitIds.every(Boolean), "assign one to each");
+const [mine, theirs] = visitIds;
+const [first, other, office] = await Promise.all(logins.map(cookieFor));
+if (mine && theirs) {
+  for (const [name, cookie, own, notOwn] of [["technician", first, mine, theirs], ["technician2", other, theirs, mine]]) {
+    check(`${name} can open own visit`, (await get(`/my-visits/${own}`, cookie)).status === 200);
+    const blocked = await get(`/my-visits/${notOwn}`, cookie);
+    check(`${name} cannot open the other's visit`, !blocked.html.includes("Checklist") && !blocked.html.includes("Phone:"), `${blocked.status}`);
+    const staffPage = await get(`/schedule/${own}`, cookie);
+    check(`${name} blocked from the staff visit page`, staffPage.status === 307, `${staffPage.status}`);
+  }
+  check("office can open a visit", (await get(`/schedule/${mine}`, office)).status === 200);
+  const wrong = await get(`/my-visits/${mine}`, office);
+  check("office is sent away from My Visits", wrong.status === 307, `${wrong.status}`);
 }
 finish();

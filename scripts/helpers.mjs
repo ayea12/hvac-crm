@@ -8,6 +8,16 @@ export const accounts = {
   technician: { email: "technician@example.com", password: process.env.TEST_TECHNICIAN_PASSWORD },
 };
 
+// Only the visit and screen tests need the second technician.
+export function secondTechnician() {
+  const password = process.env.TEST_TECHNICIAN2_PASSWORD;
+  if (!password) {
+    console.error("Add TEST_TECHNICIAN2_PASSWORD to .env.test.local.");
+    process.exit(1);
+  }
+  return { email: "technician2@example.com", password };
+}
+
 const missing = Object.entries(accounts).filter(([, a]) => !a.password).map(([r]) => r);
 if (!url || !key || missing.length) {
   console.error("Missing settings. Check .env.local and .env.test.local.", missing.join(", "));

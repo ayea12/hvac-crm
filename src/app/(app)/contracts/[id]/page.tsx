@@ -84,7 +84,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
         <ul className="flex flex-col gap-1">
           {visits.map((v) => (
             <li key={v.id}>
-              {v.scheduled_date} · {label.get(v.property_id)} · visit {v.visit_number} · {v.status}
+              <Link href={`/schedule/${v.id}`} className="underline">{v.scheduled_date}</Link> · {label.get(v.property_id)} · visit {v.visit_number} · {v.status}
             </li>
           ))}
         </ul>
