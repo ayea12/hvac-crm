@@ -6,7 +6,6 @@ import { accounts, check, finish, key, secondTechnician, url } from "./helpers.m
 const newClient = () => createClient(url, key, { auth: { persistSession: false } });
 const NO_PERMISSION = "42501";
 const MARK = "ZZ visit test";
-const nobody = "00000000-0000-0000-0000-000000000000";
 const code = (result) => result.error?.code ?? "allowed";
 const refused = (name, result, expected = NO_PERMISSION) => check(name, result.error?.code === expected, code(result));
 // Allowed to ask, but the rules match no rows.
@@ -144,12 +143,13 @@ try {
     untouched("cannot edit the customer", await client.from("customers").update({ name: "hacked" }).eq("id", mine.customer.id).select());
 
     const before = await visit(theirs.visit.id);
+    const wasDone = (await item(theirs.item.id)).done;
     refused("cannot update the other technician's visit", await update(client, theirs.visit));
-    refused("cannot tick the other technician's checklist", await tick(client, theirs.item));
+    refused("cannot tick the other technician's checklist", await tick(client, theirs.item, !wasDone));
     refused("cannot update an unassigned visit", await update(client, mine.visits[1]));
     refused("cannot tick an unassigned visit", await tick(client, mine.visits[1].visit_checklist_items[0]));
     const after = await visit(theirs.visit.id);
-    check("the other visit is unchanged", after.status === before.status && after.notes === before.notes && (await item(theirs.item.id)).done === false);
+    check("the other visit is unchanged", after.status === before.status && after.notes === before.notes && (await item(theirs.item.id)).done === wasDone);
 
     refused("cannot cancel a visit", await update(client, mine.visit, "cancelled"), "22023");
     const saved = await update(client, mine.visit, "completed", `note from ${role}`);
