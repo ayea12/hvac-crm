@@ -20,6 +20,8 @@
 profiles, customers, properties, equipment, contracts, contract_properties, visits, visit_checklist_items
 
 - Contract status: draft, active, cancelled. Expiring/expired are calculated from the end date.
+- Only drafts can be edited. Active contracts can be cancelled, which cancels upcoming visits. Admin can delete drafts and cancelled contracts with no completed visits.
+- Contract status and visits are changed only through database functions (visit editing arrives in Phase 4).
 - A contract counts as renewed once its replacement is active. A lost renewal stores a date and reason.
 - Visit status: planned, scheduled, completed, missed, cancelled.
 
@@ -42,7 +44,7 @@ Login, Dashboard, Customers, Customer details, Contracts, Contract details, Sche
 - [x] 0. Setup (a page opens locally; Supabase account and project exist)
 - [x] 1. Login and the three roles
 - [x] 2. Customers, properties, equipment
-- [ ] 3. Contracts and automatic visit creation
+- [x] 3. Contracts and automatic visit creation
 - [ ] 4. Schedule and My Visits
 - [ ] 5. Renewals and dashboard
 - [ ] 6. Demo reset, access tests, deploy
