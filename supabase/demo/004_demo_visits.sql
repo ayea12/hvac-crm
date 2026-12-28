@@ -2,6 +2,14 @@
 -- Create technician2@example.com under Authentication > Users first.
 begin;
 
+do $$
+begin
+  if not exists (select 1 from auth.users
+                 where email = 'technician2@example.com') then
+    raise exception 'Create technician2@example.com first, then run this again';
+  end if;
+end $$;
+
 insert into public.profiles (id, full_name, role)
 select id, 'Sam Spanner', 'technician' from auth.users
 where email = 'technician2@example.com'
