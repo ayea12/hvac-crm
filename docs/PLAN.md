@@ -21,7 +21,9 @@ profiles, customers, properties, equipment, contracts, contract_properties, visi
 
 - Contract status: draft, active, cancelled. Expiring/expired are calculated from the end date.
 - Only drafts can be edited. Active contracts can be cancelled, which cancels upcoming visits. Admin can delete drafts and cancelled contracts with no completed visits.
-- Contract status and visits are changed only through database functions (visit editing arrives in Phase 4).
+- Contract status and visits are changed only through database functions (staff edit visit date, technician, status and notes directly).
+- Technicians see only their own non-cancelled visits and the linked customer (whole record, so no prices in customer notes), property, equipment and checklist. They write only through update_my_visit and set_checklist_item, which check the assignment.
+- Second demo technician: technician2@example.com.
 - A contract counts as renewed once its replacement is active. A lost renewal stores a date and reason.
 - Visit status: planned, scheduled, completed, missed, cancelled.
 
@@ -45,6 +47,6 @@ Login, Dashboard, Customers, Customer details, Contracts, Contract details, Sche
 - [x] 1. Login and the three roles
 - [x] 2. Customers, properties, equipment
 - [x] 3. Contracts and automatic visit creation
-- [ ] 4. Schedule and My Visits
+- [x] 4. Schedule and My Visits
 - [ ] 5. Renewals and dashboard
 - [ ] 6. Demo reset, access tests, deploy
