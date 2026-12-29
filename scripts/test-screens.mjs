@@ -71,6 +71,12 @@ for (const [role, account] of Object.entries(accounts)) {
       check(`can open ${path}`, res.status === 200 && res.html.includes("Jordan Rivera"), `${res.status}`);
     }
   }
+  // Renewals and dashboard must not leak anything to technicians.
+  for (const path of ["/renewals", "/dashboard"]) {
+    const res = await get(path, cookie);
+    const hasRenewals = res.html.includes("Due within 7 days");
+    check(`${path} ${role === "technician" ? "sends no renewal data" : "shows renewal groups"}`, hasRenewals === (role !== "technician"), `${res.status}`);
+  }
   const { html } = await get(home, cookie);
   const menu = all.filter((s) => html.includes(`href="/${s}"`));
   check("menu shows only this role's sections", menu.join() === allowed[role].join(), menu.join());
