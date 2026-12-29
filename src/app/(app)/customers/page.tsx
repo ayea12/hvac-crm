@@ -54,7 +54,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/custom
               {list.rows.map((c) => (
                 <tr key={c.id}>
                   <td>
-                    <Link href={`/customers/${c.id}`} className="flex items-center gap-3 font-medium hover:text-sky-700">
+                    <Link href={`/customers/${c.id}`} className="flex items-center gap-3 font-medium hover:text-blue-700">
                       <Avatar name={c.name} />
                       {c.name}
                     </Link>

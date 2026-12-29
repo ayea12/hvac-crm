@@ -68,7 +68,7 @@ export default async function DashboardPage() {
           tone={overdueVisits ? "warning" : "good"} status={overdueVisits ? `${overdueVisits} overdue` : "On track"} note="Next 30 days" />
         <StatCard title="Missed Visits" value={missed} icon="missed" href="/schedule?view=missed"
           tone={missed ? "bad" : "good"} status={missed ? "Needs review" : "None missed"} note="All time" />
-        <StatCard title="Active Contract Value" value={money(value)} icon="money" href="/contracts?status=active" className="col-span-2 xl:col-span-1"
+        <StatCard title="Active Contract Value" value={money(value)} icon="money" href="/contracts?status=active" className="col-span-2 xl:col-span-1" solid
           tone="neutral" status={`${active} active ${active === 1 ? "contract" : "contracts"}`} note="Contracts running today" />
       </div>
 
@@ -97,7 +97,7 @@ export default async function DashboardPage() {
                     <span className="text-sm"><strong>{t.done}</strong> <span className="text-slate-500">done</span></span>
                   </div>
                   <div aria-hidden className="h-1.5 rounded-full bg-slate-100">
-                    <div className="h-1.5 rounded-full bg-sky-600" style={{ width: `${(t.done / most) * 100}%` }} />
+                    <div className="h-1.5 rounded-full bg-blue-600" style={{ width: `${(t.done / most) * 100}%` }} />
                   </div>
                   <span className="text-xs text-slate-500">{t.upcoming} upcoming in the next 30 days</span>
                 </div>

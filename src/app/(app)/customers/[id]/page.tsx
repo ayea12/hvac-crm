@@ -97,7 +97,7 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
           {customer.properties.map((property) => (
             <section key={property.id} className="card flex flex-col gap-4">
               <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-700"><Icon name="my-visits" /></span>
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700"><Icon name="my-visits" /></span>
                 <div>
                   <h3 className="font-semibold">{property.label}</h3>
                   <p className="muted">{property.address}</p>

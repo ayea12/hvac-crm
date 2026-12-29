@@ -28,7 +28,7 @@ export function ContractFields({
       <fieldset className="flex flex-col gap-2">
         <legend className="mb-1.5 text-sm font-medium text-slate-700">Properties covered</legend>
         {properties.map((p) => (
-          <label key={p.id} className="flex items-start gap-3 rounded-lg border bg-white p-3 text-sm has-checked:border-sky-600 has-checked:bg-sky-50">
+          <label key={p.id} className="flex items-start gap-3 rounded-lg border bg-white p-3 text-sm has-checked:border-blue-600 has-checked:bg-blue-50">
             <input type="checkbox" name="property" value={p.id} defaultChecked={covered.includes(p.id)} />
             <span><strong className="font-medium">{p.label}</strong> <span className="text-slate-500">({p.address})</span></span>
           </label>

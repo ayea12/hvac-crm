@@ -55,7 +55,7 @@ export function ActionForm({
   return (
     <form
       ref={formRef}
-      className={`flex flex-col ${children ? "w-full max-w-2xl gap-4" : "gap-2"}`}
+      className={`flex flex-col ${children ? "w-full max-w-4xl gap-4" : "gap-2"}`}
       onSubmit={(event) => {
         event.preventDefault();
         if (confirmMessage) dialogRef.current?.showModal();
@@ -77,7 +77,7 @@ export function ActionForm({
         <dialog
           ref={dialogRef}
           aria-labelledby={titleId}
-          className="m-auto w-[min(92vw,26rem)] rounded-xl border bg-white p-5 text-left shadow-xl backdrop:bg-navy/60"
+          className="m-auto w-[min(92vw,26rem)] rounded-xl border bg-white p-5 text-left shadow-xl backdrop:bg-slate-900/50"
         >
           <h2 id={titleId} className="section-title">{submitLabel}?</h2>
           <p className="mt-2 text-sm text-slate-600">{confirmMessage}</p>

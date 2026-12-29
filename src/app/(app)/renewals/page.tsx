@@ -32,7 +32,7 @@ export default async function RenewalsPage({ searchParams }: PageProps<"/renewal
         return (
           <section key={group.title} className="table-card">
             <h2 className="section-title flex items-center gap-2 border-b px-4 py-3">
-              <span aria-hidden className={`h-2 w-2 rounded-full ${group.to < 0 ? "bg-red-600" : group.to <= 30 ? "bg-amber-500" : "bg-sky-500"}`} />
+              <span aria-hidden className={`h-2 w-2 rounded-full ${group.to < 0 ? "bg-red-600" : group.to <= 30 ? "bg-amber-500" : "bg-blue-500"}`} />
               {group.title} ({rows.length})
             </h2>
             {rows.length === 0 ? (

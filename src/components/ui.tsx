@@ -4,7 +4,7 @@ import { LinkPending } from "@/components/link-pending";
 import { statusLabel } from "@/lib/format";
 
 const green = "bg-emerald-50 text-emerald-800 ring-emerald-600/20";
-const blue = "bg-sky-50 text-sky-800 ring-sky-600/20";
+const blue = "bg-blue-50 text-blue-800 ring-blue-600/20";
 const amber = "bg-amber-50 text-amber-800 ring-amber-600/30";
 const red = "bg-red-50 text-red-800 ring-red-600/20";
 const grey = "bg-slate-100 text-slate-700 ring-slate-500/20";
@@ -38,7 +38,7 @@ export function Tabs({ items }: { items: { label: string; href: string; on: bool
       {items.map((t) => (
         <Link key={t.href} href={t.href} className={t.on ? "tab tab-on" : "tab"} aria-current={t.on ? "page" : undefined}>
           {t.label}
-          {t.count !== undefined && <span className="rounded-full bg-slate-200/70 px-1.5 text-xs text-slate-600">{t.count}</span>}
+          {t.count !== undefined && <span className={`rounded-full px-1.5 text-xs ${t.on ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"}`}>{t.count}</span>}
           <LinkPending />
         </Link>
       ))}
@@ -81,7 +81,7 @@ export function Disclosure({ title, icon = "plus", children }: { title: string; 
         {title}
         <Icon name="down" className="h-3.5 w-3.5 transition group-open:rotate-180" />
       </summary>
-      <div className="mt-3 flex flex-col gap-4 rounded-lg border bg-slate-50 p-4">{children}</div>
+      <div className="mt-3 flex flex-col gap-4 rounded-lg border bg-white p-4 shadow-sm">{children}</div>
     </details>
   );
 }
@@ -132,10 +132,10 @@ export function SearchBar({ search, placeholder, keep = {}, clear, children }: {
 }
 
 // A round badge with a person's (or company's) initials.
-export function Avatar({ name, onNavy = false, large = false }: { name: string; onNavy?: boolean; large?: boolean }) {
+export function Avatar({ name, large = false }: { name: string; large?: boolean }) {
   const initials = name.split(" ").map((part) => part[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${large ? "h-12 w-12 text-base" : "h-8 w-8 text-xs"} ${onNavy ? "bg-white/10 text-sky-200" : "bg-sky-50 text-sky-800"}`}>
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${large ? "h-12 w-12 text-base" : "h-8 w-8 text-xs"} bg-blue-50 text-blue-800`}>
       {initials}
     </span>
   );

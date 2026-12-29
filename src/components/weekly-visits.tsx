@@ -67,7 +67,7 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
               key={w.label}
               tabIndex={0}
               aria-label={`Week of ${w.date}: ${w.total} visits`}
-              className={`group relative flex flex-1 flex-col-reverse items-center gap-[2px] rounded-t-md hover:bg-slate-100/70 focus:bg-slate-100/70 ${w.current ? "bg-sky-50" : ""}`}
+              className={`group relative flex flex-1 flex-col-reverse items-center gap-[2px] rounded-t-md hover:bg-slate-100/70 focus:bg-slate-100/70 ${w.current ? "bg-blue-50" : ""}`}
             >
               {series.filter((s) => w.counts[s.key] > 0).map((s) => (
                 <span
@@ -91,7 +91,7 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
 
       <div aria-hidden className="ml-7 flex text-[10px] text-slate-500 sm:text-xs">
         {weeks.map((w, i) => (
-          <span key={w.label} className={`flex-1 whitespace-nowrap text-center ${w.current ? "font-bold text-sky-800" : ""}`}>
+          <span key={w.label} className={`flex-1 whitespace-nowrap text-center ${w.current ? "font-bold text-blue-800" : ""}`}>
             <span className={i % 2 ? "hidden sm:inline" : ""}>{w.label}</span>
           </span>
         ))}

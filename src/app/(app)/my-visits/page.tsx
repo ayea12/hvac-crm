@@ -16,7 +16,7 @@ type Row = {
 
 function VisitCard({ visit }: { visit: Row }) {
   return (
-    <Link href={`/my-visits/${visit.id}`} className="card flex flex-col gap-2 transition hover:border-sky-300 active:bg-sky-50">
+    <Link href={`/my-visits/${visit.id}`} className="card flex flex-col gap-2 transition hover:border-blue-300 active:bg-blue-50">
       <span className="flex items-center justify-between gap-2">
         <span className="text-sm"><strong>{formatDate(visit.scheduled_date)}</strong> <span className="text-slate-500">{weekday(visit.scheduled_date)}</span></span>
         <Badge status={shownVisitStatus(visit.status, visit.scheduled_date)} />
@@ -42,19 +42,19 @@ export default async function MyVisitsPage({ searchParams }: PageProps<"/my-visi
   const finished = paginate(visits.filter((v) => v.status !== "scheduled").reverse(), page);
 
   return (
-    <div className="page max-w-2xl">
+    <div className="page">
       <PageHeader title="My Visits" description={`${todo.length} to do`} />
-      <section className="flex flex-col gap-3">
-        <h2 className="section-title">To do</h2>
-        {todo.length === 0 && <div className="card"><EmptyState icon="check" title="Nothing to do" hint="New visits appear here when the office assigns them." /></div>}
+      <section className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+        <h2 className="section-title col-span-full">To do</h2>
+        {todo.length === 0 && <div className="card col-span-full"><EmptyState icon="check" title="Nothing to do" hint="New visits appear here when the office assigns them." /></div>}
         {todo.map((v) => <VisitCard key={v.id} visit={v} />)}
       </section>
-      <section className="flex flex-col gap-3">
-        <h2 className="section-title">Finished ({finished.total})</h2>
-        {finished.total === 0 && <p className="muted">No finished visits yet.</p>}
+      <section className="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+        <h2 className="section-title col-span-full">Finished ({finished.total})</h2>
+        {finished.total === 0 && <p className="muted col-span-full">No finished visits yet.</p>}
         {finished.rows.map((v) => <VisitCard key={v.id} visit={v} />)}
         {finished.pages > 1 && (
-          <div className="table-card">
+          <div className="table-card col-span-full">
             <Pagination {...finished} shown={finished.rows.length} link={(to) => withParams("/my-visits", { page: to })} />
           </div>
         )}
