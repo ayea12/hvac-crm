@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Icon, type IconName } from "@/components/icons";
 
 // Runs in the browser so it can highlight the page you are on.
 export function NavLinks({ items }: { items: { slug: string; label: string }[] }) {
   const path = usePathname();
   return (
-    <nav className="flex flex-wrap gap-1 md:flex-col md:flex-nowrap">
+    <nav aria-label="Main" className="grid grid-cols-3 gap-1 sm:flex sm:flex-wrap lg:flex-col lg:flex-nowrap">
       {items.map((item) => {
         const on = path === `/${item.slug}` || path.startsWith(`/${item.slug}/`);
         return (
@@ -15,8 +16,9 @@ export function NavLinks({ items }: { items: { slug: string; label: string }[] }
             key={item.slug}
             href={`/${item.slug}`}
             aria-current={on ? "page" : undefined}
-            className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium ${on ? "bg-blue-50 text-blue-700" : "text-slate-600 hover:bg-slate-50"}`}
+            className={`flex flex-col items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-xs font-medium sm:flex-row sm:gap-2.5 sm:px-3 sm:text-sm lg:py-2.5 ${on ? "bg-white/10 text-white shadow-[inset_3px_0_0_var(--color-sky-400)]" : "text-slate-300 hover:bg-white/5 hover:text-white"}`}
           >
+            <Icon name={item.slug as IconName} className={`h-[18px] w-[18px] ${on ? "text-sky-300" : ""}`} />
             {item.label}
           </Link>
         );

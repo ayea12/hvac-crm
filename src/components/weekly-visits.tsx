@@ -38,44 +38,50 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
   });
   const top = Math.max(4, Math.ceil(Math.max(...weeks.map((w) => w.total)) / 4) * 4);
 
+  const totals = Object.fromEntries(series.map((s) => [s.key, weeks.reduce((sum, w) => sum + w.counts[s.key], 0)]));
+
   return (
-    <div className="mt-3 flex flex-col gap-3">
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+    <div className="flex flex-1 flex-col gap-4">
+      <ul className="flex flex-wrap gap-2 text-xs text-slate-600">
         {series.map((s) => (
-          <li key={s.key} className="flex items-center gap-1.5">
-            <span aria-hidden className="h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} />
+          <li key={s.key} className="flex items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1">
+            <span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: s.color }} />
             {s.label}
+            <strong className="text-slate-900">{totals[s.key]}</strong>
           </li>
         ))}
       </ul>
 
-      <div className="flex gap-2">
-        <div aria-hidden className="flex h-48 flex-col justify-between text-right text-xs text-slate-400">
-          <span>{top}</span><span>{top / 2}</span><span>0</span>
+      <div className="flex gap-2 pt-1">
+        <div aria-hidden className="relative h-52 w-5 text-right text-xs text-slate-400">
+          {[1, 0.5, 0].map((part) => (
+            <span key={part} className="absolute right-0 translate-y-1/2" style={{ bottom: `${part * 100}%` }}>{top * part}</span>
+          ))}
         </div>
-        <div className="relative flex h-48 flex-1 items-stretch border-b">
-          <span aria-hidden className="absolute inset-x-0 top-0 border-t border-slate-100" />
-          <span aria-hidden className="absolute inset-x-0 top-1/2 border-t border-slate-100" />
+        <div className="relative flex h-52 flex-1 items-stretch border-b border-slate-300">
+          {[0.25, 0.5, 0.75, 1].map((part) => (
+            <span key={part} aria-hidden className="absolute inset-x-0 border-t border-slate-100" style={{ bottom: `${part * 100}%` }} />
+          ))}
           {weeks.map((w, i) => (
             <div
               key={w.label}
               tabIndex={0}
               aria-label={`Week of ${w.date}: ${w.total} visits`}
-              className="group relative flex flex-1 flex-col-reverse items-center gap-[2px] hover:bg-slate-50 focus:bg-slate-50"
+              className={`group relative flex flex-1 flex-col-reverse items-center gap-[2px] rounded-t-md hover:bg-slate-100/70 focus:bg-slate-100/70 ${w.current ? "bg-sky-50" : ""}`}
             >
               {series.filter((s) => w.counts[s.key] > 0).map((s) => (
                 <span
                   key={s.key}
-                  className="w-3/5 max-w-6 last:rounded-t"
+                  className="relative w-1/2 max-w-6 last:rounded-t"
                   style={{ height: `${(w.counts[s.key] / top) * 100}%`, background: s.color }}
                 />
               ))}
               {/* Details shown when you point at, or tab to, a week. */}
-              <div className={`pointer-events-none absolute top-0 z-10 hidden w-36 rounded-lg border bg-white p-2 text-xs shadow-lg group-hover:block group-focus:block ${i < 6 ? "left-0" : "right-0"}`}>
-                <p className="font-semibold">Week of {w.date}</p>
+              <div className={`pointer-events-none absolute top-0 z-10 hidden w-40 rounded-lg border bg-white p-3 text-xs shadow-lg group-hover:block group-focus:block ${i < 6 ? "left-0" : "right-0"}`}>
+                <p className="mb-1 font-semibold">Week of {w.date}</p>
                 {w.total === 0 && <p>No visits</p>}
                 {series.filter((s) => w.counts[s.key] > 0).map((s) => (
-                  <p key={s.key}>{s.label}: {w.counts[s.key]}</p>
+                  <p key={s.key} className="flex justify-between gap-2"><span>{s.label}</span><strong>{w.counts[s.key]}</strong></p>
                 ))}
               </div>
             </div>
@@ -83,13 +89,14 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
         </div>
       </div>
 
-      <div aria-hidden className="ml-6 flex text-[10px] text-slate-500 sm:text-xs">
+      <div aria-hidden className="ml-7 flex text-[10px] text-slate-500 sm:text-xs">
         {weeks.map((w, i) => (
-          <span key={w.label} className={`flex-1 whitespace-nowrap text-center ${w.current ? "font-bold text-slate-900" : ""}`}>
+          <span key={w.label} className={`flex-1 whitespace-nowrap text-center ${w.current ? "font-bold text-sky-800" : ""}`}>
             <span className={i % 2 ? "hidden sm:inline" : ""}>{w.label}</span>
           </span>
         ))}
       </div>
+      <p className="muted">The shaded column is this week: <strong className="text-slate-900">{weeks[6].total}</strong> {weeks[6].total === 1 ? "visit" : "visits"}.</p>
 
       <details className="text-sm">
         <summary className="link">Show as a table</summary>

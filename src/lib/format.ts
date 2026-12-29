@@ -13,6 +13,11 @@ export function formatDate(date: string) {
   return `${formatDay(date)} ${date.slice(0, 4)}`;
 }
 
+// "2026-12-29" → "Tuesday"
+export function weekday(date: string) {
+  return new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" }).format(new Date(date));
+}
+
 // The database calls a visit with no technician "planned"; people see "Unassigned".
 export function statusLabel(status: string) {
   if (status === "planned") return "Unassigned";
