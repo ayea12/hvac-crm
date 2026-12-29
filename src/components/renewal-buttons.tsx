@@ -7,12 +7,12 @@ export function RenewalButtons({ id, lost = false }: { id: string; lost?: boolea
       <ActionForm action={renewContract.bind(null, id)} submitLabel="Renew" />
       {!lost && (
         <details>
-          <summary className="cursor-pointer text-sm underline">Mark as lost</summary>
+          <summary className="link text-sm">Mark as lost</summary>
           <div className="mt-2">
             <ActionForm action={markLost.bind(null, id)} submitLabel="Save as lost" danger>
               <label className="flex flex-col gap-1">
                 Reason
-                <input name="reason" required maxLength={500} className="rounded border px-2 py-1" />
+                <input name="reason" required maxLength={500}  />
               </label>
             </ActionForm>
           </div>

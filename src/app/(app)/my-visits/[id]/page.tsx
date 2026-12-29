@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Checklist, type ChecklistItem } from "@/components/checklist";
+import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { isId, type VisitStatus } from "@/lib/contracts";
 import { createClient } from "@/lib/supabase/server";
@@ -38,17 +39,17 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
   const { properties } = visit;
 
   return (
-    <div className="flex max-w-md flex-col gap-6">
-      <Link href="/my-visits" className="underline">Back to My Visits</Link>
-      <section className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">{properties.customers.name}</h1>
-        <p>{visit.scheduled_date} · {visit.status}</p>
+    <div className="page mx-auto w-full max-w-md md:mx-0">
+      <Link href="/my-visits" className="link">Back to My Visits</Link>
+      <section className="card flex flex-col gap-1">
+        <h1 className="page-title">{properties.customers.name}</h1>
+        <p>{visit.scheduled_date} <Badge status={visit.status} /></p>
         <p>{properties.label} · {properties.address}</p>
-        {properties.customers.phone && <p>Phone: {properties.customers.phone}</p>}
+        {properties.customers.phone && <p>Phone: <a href={`tel:${properties.customers.phone}`} className="link">{properties.customers.phone}</a></p>}
       </section>
 
-      <section>
-        <h2 className="text-xl font-semibold">Equipment</h2>
+      <section className="card">
+        <h2 className="section-title">Equipment</h2>
         <ul className="list-disc pl-5">
           {properties.equipment.map((e) => (
             <li key={e.id}>{[e.type, e.brand, e.model, e.serial_number].filter(Boolean).join(" · ")}</li>
@@ -56,15 +57,15 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
         </ul>
       </section>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-semibold">Checklist</h2>
+      <section className="card flex flex-col gap-3">
+        <h2 className="section-title">Checklist</h2>
         <Checklist items={visit.visit_checklist_items} tick={(itemId, done) => tickMine.bind(null, itemId, done)} />
       </section>
 
       <ActionForm key={[visit.status, visit.notes].join()} action={saveMyVisit.bind(null, visit.id)} submitLabel="Save">
         <label className="flex flex-col gap-1">
           Status
-          <select name="status" defaultValue={visit.status} className="rounded border bg-transparent px-2 py-1">
+          <select name="status" defaultValue={visit.status}>
             <option value="scheduled">scheduled</option>
             <option value="completed">completed</option>
             <option value="missed">missed</option>
@@ -72,7 +73,7 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
         </label>
         <label className="flex flex-col gap-1">
           Notes
-          <textarea name="notes" maxLength={2000} defaultValue={visit.notes ?? ""} className="rounded border px-2 py-1" />
+          <textarea name="notes" maxLength={2000} defaultValue={visit.notes ?? ""} />
         </label>
       </ActionForm>
     </div>

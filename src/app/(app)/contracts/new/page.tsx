@@ -22,21 +22,21 @@ export default async function NewContractPage({ searchParams }: PageProps<"/cont
   if (propertyError) throw new Error(`Could not load properties: ${propertyError.message}`);
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">New contract</h1>
+    <div className="page">
+      <h1 className="page-title">New contract</h1>
       <form className="flex gap-2">
-        <select key={customerId} name="customer" required defaultValue={customerId} aria-label="Customer" className="rounded border bg-transparent px-2 py-1">
+        <select key={customerId} name="customer" required defaultValue={customerId} aria-label="Customer">
           <option value="">Choose a customer</option>
           {customers.map((c) => (
             <option key={c.id} value={c.id}>{c.name}</option>
           ))}
         </select>
-        <button className="rounded border px-3 py-1">Next</button>
+        <button className="btn btn-secondary">Next</button>
       </form>
 
       {customerId && properties.length === 0 && (
         <p>
-          This customer has no properties. <Link href={`/customers/${customerId}`} className="underline">Add one first.</Link>
+          This customer has no properties. <Link href={`/customers/${customerId}`} className="link">Add one first.</Link>
         </p>
       )}
       {properties.length > 0 && (

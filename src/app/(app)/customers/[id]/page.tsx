@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
+import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { money, shownStatus, type ContractStatus } from "@/lib/contracts";
 import { createClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ import { CustomerFields, EquipmentFields, PropertyFields, type Customer, type Pr
 function Toggle({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <details>
-      <summary className="cursor-pointer text-sm underline">{title}</summary>
+      <summary className="link text-sm">{title}</summary>
       <div className="mt-2 flex flex-col gap-3">{children}</div>
     </details>
   );
@@ -42,9 +43,9 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
   if (contractError) throw new Error(`Could not load contracts: ${contractError.message}`);
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold">{customer.name}</h1>
+    <div className="page">
+      <section className="card flex flex-col gap-2">
+        <h1 className="page-title">{customer.name}</h1>
         <p className="opacity-70">{[customer.type, customer.email, customer.phone].filter(Boolean).join(" · ")}</p>
         {customer.notes && <p>{customer.notes}</p>}
         <Toggle title="Edit customer">
@@ -57,24 +58,24 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
         </Toggle>
       </section>
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-semibold">Contracts</h2>
+      <section className="card flex flex-col gap-2">
+        <h2 className="section-title">Contracts</h2>
         <ul className="list-disc pl-5">
           {contracts.map((k) => (
             <li key={k.id}>
-              <Link href={`/contracts/${k.id}`} className="underline">
+              <Link href={`/contracts/${k.id}`} className="link">
                 {k.start_date} to {k.end_date}
               </Link>
-              {" "}· {shownStatus(k.status as ContractStatus, k.end_date)} · {money(k.price)}
+              {" "}<Badge status={shownStatus(k.status as ContractStatus, k.end_date)} /> {money(k.price)}
             </li>
           ))}
         </ul>
-        <Link href={`/contracts/new?customer=${customer.id}`} className="underline">New contract</Link>
+        <Link href={`/contracts/new?customer=${customer.id}`} className="link">New contract</Link>
       </section>
 
-      <h2 className="text-xl font-semibold">Properties</h2>
+      <h2 className="section-title">Properties</h2>
       {customer.properties.map((property) => (
-        <section key={property.id} className="flex flex-col gap-2 rounded border p-4">
+        <section key={property.id} className="card flex flex-col gap-2">
           <h3 className="font-semibold">{property.label}</h3>
           <p>{property.address}</p>
           <ul className="list-disc pl-5">

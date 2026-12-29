@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { shownVisitStatus, type VisitStatus } from "@/lib/contracts";
 import { createClient } from "@/lib/supabase/server";
@@ -13,15 +14,16 @@ type Row = {
 function List({ title, visits }: { title: string; visits: Row[] }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="text-xl font-semibold">{title}</h2>
-      {visits.length === 0 && <p>None.</p>}
+      <h2 className="section-title">{title}</h2>
+      {visits.length === 0 && <p className="muted">None.</p>}
       {visits.map((v) => (
-        <Link key={v.id} href={`/my-visits/${v.id}`} className="rounded border p-3">
-          <strong>{v.scheduled_date}</strong> · {shownVisitStatus(v.status, v.scheduled_date)}
-          <br />
-          {v.properties.customers.name}
-          <br />
-          <span className="opacity-70">{v.properties.address}</span>
+        <Link key={v.id} href={`/my-visits/${v.id}`} className="card flex flex-col gap-1 active:bg-blue-50">
+          <span className="flex items-center justify-between gap-2">
+            <strong>{v.scheduled_date}</strong>
+            <Badge status={shownVisitStatus(v.status, v.scheduled_date)} />
+          </span>
+          <span className="font-medium">{v.properties.customers.name}</span>
+          <span className="muted">{v.properties.address}</span>
         </Link>
       ))}
     </section>
@@ -40,8 +42,8 @@ export default async function MyVisitsPage() {
   const visits = data as unknown as Row[];
 
   return (
-    <div className="flex max-w-md flex-col gap-6">
-      <h1 className="text-2xl font-semibold">My Visits</h1>
+    <div className="page mx-auto w-full max-w-md md:mx-0">
+      <h1 className="page-title">My Visits</h1>
       <List title="To do" visits={visits.filter((v) => v.status === "scheduled")} />
       <List title="Finished" visits={visits.filter((v) => v.status !== "scheduled").reverse()} />
     </div>

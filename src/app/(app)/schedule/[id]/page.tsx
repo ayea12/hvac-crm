@@ -36,13 +36,12 @@ export default async function StaffVisitPage({ params }: PageProps<"/schedule/[i
     .from("profiles").select("id, full_name").eq("role", "technician").order("full_name");
   if (staffError) throw new Error(`Could not load technicians: ${staffError.message}`);
 
-  const box = "rounded border bg-transparent px-2 py-1";
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">Visit for {visit.properties.customers.name}</h1>
+    <div className="page">
+      <section className="card flex flex-col gap-1">
+        <h1 className="page-title">Visit for {visit.properties.customers.name}</h1>
         <p>{visit.properties.label} · {visit.properties.address}</p>
-        <Link href={`/contracts/${visit.contract_id}`} className="underline">View contract</Link>
+        <Link href={`/contracts/${visit.contract_id}`} className="link">View contract</Link>
       </section>
 
       {visit.status === "cancelled" ? (
@@ -57,11 +56,11 @@ export default async function StaffVisitPage({ params }: PageProps<"/schedule/[i
           >
             <label className="flex flex-col gap-1">
               Date
-              <input type="date" name="scheduled_date" required defaultValue={visit.scheduled_date} className={box} />
+              <input type="date" name="scheduled_date" required defaultValue={visit.scheduled_date} />
             </label>
             <label className="flex flex-col gap-1">
               Technician
-              <select name="technician_id" defaultValue={visit.technician_id ?? ""} className={box}>
+              <select name="technician_id" defaultValue={visit.technician_id ?? ""}>
                 <option value="">Nobody yet</option>
                 {technicians.map((t) => (
                   <option key={t.id} value={t.id}>{t.full_name}</option>
@@ -70,7 +69,7 @@ export default async function StaffVisitPage({ params }: PageProps<"/schedule/[i
             </label>
             <label className="flex flex-col gap-1">
               Status
-              <select name="status" defaultValue={visit.status} className={box}>
+              <select name="status" defaultValue={visit.status}>
                 <option value="planned">planned</option>
                 <option value="scheduled">scheduled</option>
                 <option value="completed">completed</option>
@@ -79,11 +78,11 @@ export default async function StaffVisitPage({ params }: PageProps<"/schedule/[i
             </label>
             <label className="flex flex-col gap-1">
               Notes
-              <textarea name="notes" maxLength={2000} defaultValue={visit.notes ?? ""} className={box} />
+              <textarea name="notes" maxLength={2000} defaultValue={visit.notes ?? ""} />
             </label>
           </ActionForm>
-          <section className="flex max-w-md flex-col gap-2">
-            <h2 className="text-xl font-semibold">Checklist</h2>
+          <section className="card flex max-w-md flex-col gap-3">
+            <h2 className="section-title">Checklist</h2>
             <Checklist items={visit.visit_checklist_items} tick={(itemId, done) => tickAsStaff.bind(null, itemId, done)} />
           </section>
         </>

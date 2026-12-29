@@ -18,16 +18,16 @@ export default async function CustomersPage({ searchParams }: PageProps<"/custom
   if (error) throw new Error(`Could not load customers: ${error.message}`);
 
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Customers</h1>
+    <div className="page">
+      <h1 className="page-title">Customers</h1>
 
-      <form className="flex gap-2">
-        <input name="q" defaultValue={search} placeholder="Search by name" aria-label="Search by name" className="rounded border px-2 py-1" />
-        <button className="rounded border px-3 py-1">Search</button>
+      <form className="flex flex-wrap gap-2">
+        <input name="q" defaultValue={search} placeholder="Search by name" aria-label="Search by name" />
+        <button className="btn btn-secondary">Search</button>
       </form>
 
-      <details>
-        <summary className="cursor-pointer underline">Add a customer</summary>
+      <details className="card">
+        <summary className="link">Add a customer</summary>
         <div className="mt-3">
           <ActionForm action={createCustomer} submitLabel="Add customer">
             <CustomerFields />
@@ -36,16 +36,24 @@ export default async function CustomersPage({ searchParams }: PageProps<"/custom
       </details>
 
       {customers.length === 0 ? (
-        <p>No customers found.</p>
+        <p className="card">No customers found.</p>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {customers.map((c) => (
-            <li key={c.id}>
-              <Link href={`/customers/${c.id}`} className="underline">{c.name}</Link>
-              <span className="opacity-70"> · {c.type}{c.phone && ` · ${c.phone}`}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="table-card">
+          <table className="table">
+            <thead>
+              <tr><th>Name</th><th>Type</th><th>Phone</th></tr>
+            </thead>
+            <tbody>
+              {customers.map((c) => (
+                <tr key={c.id}>
+                  <td><Link href={`/customers/${c.id}`} className="link">{c.name}</Link></td>
+                  <td className="capitalize">{c.type}</td>
+                  <td className="whitespace-nowrap">{c.phone}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

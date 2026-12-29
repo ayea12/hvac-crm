@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Badge, Tabs } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { shownVisitStatus, type VisitStatus } from "@/lib/contracts";
 import { createClient } from "@/lib/supabase/server";
@@ -31,28 +32,30 @@ export default async function SchedulePage({ searchParams }: PageProps<"/schedul
   }[];
 
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Schedule</h1>
-      <nav className="flex gap-3">
-        {Object.keys(views).map((v) => (
-          <Link key={v} href={`/schedule?view=${v}`} className={v === current ? "font-bold" : "underline"}>{v}</Link>
-        ))}
-      </nav>
+    <div className="page">
+      <h1 className="page-title">Schedule</h1>
+      <Tabs items={Object.keys(views).map((v) => ({ label: v, href: `/schedule?view=${v}`, on: v === current }))} />
       {visits.length === 0 ? (
-        <p>No visits here.</p>
+        <p className="card">No visits here.</p>
       ) : (
-        <ul className="flex flex-col gap-2">
-          {visits.map((v) => (
-            <li key={v.id}>
-              <Link href={`/schedule/${v.id}`} className="underline">
-                {v.scheduled_date} · {v.properties.customers.name} · {v.properties.label}
-              </Link>
-              <span className="opacity-70">
-                {" "}· {shownVisitStatus(v.status, v.scheduled_date)} · {v.profiles?.full_name ?? "nobody assigned"}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="table-card">
+          <table className="table">
+            <thead>
+              <tr><th>Date</th><th>Customer</th><th className="hidden sm:table-cell">Property</th><th className="hidden sm:table-cell">Technician</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {visits.map((v) => (
+                <tr key={v.id}>
+                  <td className="whitespace-nowrap"><Link href={`/schedule/${v.id}`} className="link">{v.scheduled_date}</Link></td>
+                  <td><Link href={`/schedule/${v.id}`} className="link">{v.properties.customers.name}</Link></td>
+                  <td className="hidden sm:table-cell">{v.properties.label}</td>
+                  <td className="hidden sm:table-cell">{v.profiles?.full_name ?? <span className="muted">Nobody assigned</span>}</td>
+                  <td><Badge status={shownVisitStatus(v.status, v.scheduled_date)} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

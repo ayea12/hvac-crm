@@ -9,17 +9,17 @@ export default async function RenewalsPage() {
   const { due, lost } = await loadRenewals();
 
   return (
-    <div className="flex max-w-2xl flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Renewals</h1>
+    <div className="page">
+      <h1 className="page-title">Renewals</h1>
       {groups.map((group) => {
         const rows = due.filter((c) => c.days >= group.from && c.days <= group.to);
         return (
           <section key={group.title} className="flex flex-col gap-2">
-            <h2 className="text-xl font-semibold">{group.title} ({rows.length})</h2>
+            <h2 className="section-title">{group.title} ({rows.length})</h2>
             {rows.map((c) => (
-              <div key={c.id} className="flex flex-col gap-2 rounded border p-3">
+              <div key={c.id} className="card flex flex-col gap-3">
                 <p>
-                  <Link href={`/contracts/${c.id}`} className="underline">{c.customers.name}</Link>
+                  <Link href={`/contracts/${c.id}`} className="link">{c.customers.name}</Link>
                   <span className="opacity-70"> · ends {c.end_date} · {money(c.price)}{c.state === "draft started" && " · draft started"}</span>
                 </p>
                 <RenewalButtons id={c.id} />
@@ -29,10 +29,10 @@ export default async function RenewalsPage() {
         );
       })}
       <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-semibold">Lost ({lost.length})</h2>
+        <h2 className="section-title">Lost ({lost.length})</h2>
         {lost.map((c) => (
           <p key={c.id}>
-            <Link href={`/contracts/${c.id}`} className="underline">{c.customers.name}</Link>
+            <Link href={`/contracts/${c.id}`} className="link">{c.customers.name}</Link>
             <span className="opacity-70"> · {c.lost_on} · {c.lost_reason}</span>
           </p>
         ))}

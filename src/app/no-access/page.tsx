@@ -6,7 +6,7 @@ export default function NoAccessPage() {
       <h1 className="text-2xl font-semibold">No access yet</h1>
       <p>Your login works, but it has no staff role.</p>
       <form action={signOut}>
-        <button className="rounded border px-3 py-2">Sign out</button>
+        <button className="btn btn-secondary">Sign out</button>
       </form>
     </main>
   );

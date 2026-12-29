@@ -12,16 +12,24 @@ export default async function TeamPage() {
   if (error) throw new Error(`Could not load staff: ${error.message}`);
 
   return (
-    <>
-      <h1 className="text-2xl font-semibold">Team</h1>
-      <ul className="mt-4 flex flex-col gap-2">
-        {staff.map((person) => (
-          <li key={person.id}>
-            {person.full_name} <span className="opacity-70">({person.role})</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-sm opacity-70">Roles are changed in the Supabase dashboard.</p>
-    </>
+    <div className="page">
+      <h1 className="page-title">Team</h1>
+      <div className="table-card">
+        <table className="table">
+          <thead>
+            <tr><th>Name</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            {staff.map((person) => (
+              <tr key={person.id}>
+                <td className="font-medium">{person.full_name}</td>
+                <td className="capitalize">{person.role}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted">Roles are changed in the Supabase dashboard.</p>
+    </div>
   );
 }

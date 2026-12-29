@@ -2,8 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { RenewalButtons } from "@/components/renewal-buttons";
+import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
-import { isId, money, shownStatus, type ContractStatus } from "@/lib/contracts";
+import { isId, money, shownStatus, shownVisitStatus, type ContractStatus, type VisitStatus } from "@/lib/contracts";
 import { renewalOf } from "@/lib/renewals";
 import { createClient } from "@/lib/supabase/server";
 import { activateContract, cancelContract, deleteContract, updateContract } from "../actions";
@@ -46,11 +47,11 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
   const canDelete = user.role === "admin" && (status === "draft" || (status === "cancelled" && !visits.some((v) => v.status === "completed")));
 
   return (
-    <div className="flex flex-col gap-6">
-      <section className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold">Contract for {customer.name}</h1>
-        <Link href={`/customers/${contract.customer_id}`} className="underline">View customer</Link>
-        <p>Status: <strong>{shownStatus(status, contract.end_date)}</strong></p>
+    <div className="page">
+      <section className="card flex flex-col gap-1">
+        <h1 className="page-title">Contract for {customer.name}</h1>
+        <Link href={`/customers/${contract.customer_id}`} className="link">View customer</Link>
+        <p>Status: <Badge status={shownStatus(status, contract.end_date)} /></p>
         <p>{contract.start_date} to {contract.end_date}</p>
         <p>{contract.visits_per_year} visits per property per year · {money(contract.price)}</p>
         <p>Covers: {covered.map((p) => label.get(p)).join(", ") || "no properties yet"}</p>
@@ -59,10 +60,10 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
 
       <section className="flex flex-col gap-2">
         {contract.previous_contract_id && (
-          <Link href={`/contracts/${contract.previous_contract_id}`} className="underline">This renews an earlier contract</Link>
+          <Link href={`/contracts/${contract.previous_contract_id}`} className="link">This renews an earlier contract</Link>
         )}
         {next && (
-          <Link href={`/contracts/${next.id}`} className="underline">
+          <Link href={`/contracts/${next.id}`} className="link">
             {next.status === "active" ? "Renewed: view the new contract" : "Renewal draft: view it"}
           </Link>
         )}
@@ -78,7 +79,7 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
             confirmMessage="Activate the saved contract? It cannot be edited afterwards."
           />
           <details>
-            <summary className="cursor-pointer underline">Edit draft</summary>
+            <summary className="link">Edit draft</summary>
             <div className="mt-3">
               <ActionForm action={updateContract.bind(null, id, contract.customer_id)} submitLabel="Save">
                 <ContractFields properties={customer.properties} covered={covered} contract={contract} />
@@ -101,13 +102,13 @@ export default async function ContractPage({ params, searchParams }: PageProps<"
         <ActionForm action={deleteContract.bind(null, id)} submitLabel="Delete contract" confirmMessage="Delete this contract and its visits?" danger />
       )}
 
-      <section className="flex flex-col gap-2">
-        <h2 className="text-xl font-semibold">Visits ({visits.length})</h2>
+      <section className="card flex flex-col gap-2">
+        <h2 className="section-title">Visits ({visits.length})</h2>
         {visits.length === 0 && <p>Visits are created when the contract is activated.</p>}
         <ul className="flex flex-col gap-1">
           {visits.map((v) => (
             <li key={v.id}>
-              <Link href={`/schedule/${v.id}`} className="underline">{v.scheduled_date}</Link> · {label.get(v.property_id)} · visit {v.visit_number} · {v.status}
+              <Link href={`/schedule/${v.id}`} className="link">{v.scheduled_date}</Link> · {label.get(v.property_id)} · visit {v.visit_number} <Badge status={shownVisitStatus(v.status as VisitStatus, v.scheduled_date)} />
             </li>
           ))}
         </ul>

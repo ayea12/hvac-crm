@@ -50,7 +50,7 @@ export function ActionForm({
       <button
         type="submit"
         disabled={pending}
-        className={`self-start rounded px-3 py-1 text-white disabled:opacity-50 ${danger ? "bg-red-700" : "bg-blue-700"}`}
+        className={`btn self-start ${danger ? "btn-danger" : "btn-primary"}`}
       >
         {pending ? "Working..." : submitLabel}
       </button>

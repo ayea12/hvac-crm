@@ -5,7 +5,7 @@ function Field({ label, name, value, required, type = "text" }: {
   return (
     <label className="flex flex-col gap-1">
       {label}
-      <input name={name} type={type} required={required} defaultValue={value ?? ""} className="rounded border px-2 py-1" />
+      <input name={name} type={type} required={required} defaultValue={value ?? ""} />
     </label>
   );
 }
@@ -20,7 +20,7 @@ export function CustomerFields({ customer }: { customer?: Customer }) {
       <Field label="Name" name="name" value={customer?.name} required />
       <label className="flex flex-col gap-1">
         Type
-        <select name="type" defaultValue={customer?.type ?? "home"} className="rounded border bg-transparent px-2 py-1">
+        <select name="type" defaultValue={customer?.type ?? "home"}>
           <option value="home">Home</option>
           <option value="business">Business</option>
         </select>
@@ -29,7 +29,7 @@ export function CustomerFields({ customer }: { customer?: Customer }) {
       <Field label="Phone" name="phone" value={customer?.phone} />
       <label className="flex flex-col gap-1">
         Notes
-        <textarea name="notes" defaultValue={customer?.notes ?? ""} className="rounded border px-2 py-1" />
+        <textarea name="notes" defaultValue={customer?.notes ?? ""} />
       </label>
     </>
   );
