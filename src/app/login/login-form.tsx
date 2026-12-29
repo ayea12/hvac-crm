@@ -12,8 +12,8 @@ export function LoginForm() {
   });
 
   return (
-    <form action={formAction} className="flex w-full max-w-xs flex-col gap-3">
-      <label className="flex flex-col gap-1">
+    <form action={formAction} className="flex w-full flex-col gap-4">
+      <label className="field">
         Email
         <input
           name="email"
@@ -24,7 +24,7 @@ export function LoginForm() {
           
         />
       </label>
-      <label className="flex flex-col gap-1">
+      <label className="field">
         Password
         <input
           name="password"
@@ -35,7 +35,7 @@ export function LoginForm() {
         />
       </label>
       {state.error && (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="alert">
           {state.error}
         </p>
       )}

@@ -11,24 +11,26 @@ export function ContractFields({
 }) {
   return (
     <>
-      <label className="flex flex-col gap-1">
-        Start date (runs for 12 months)
-        <input name="start_date" type="date" required defaultValue={contract?.start_date} />
-      </label>
-      <label className="flex flex-col gap-1">
-        Visits per property per year
-        <input name="visits_per_year" type="number" min={1} max={12} required defaultValue={contract?.visits_per_year ?? 2} />
-      </label>
-      <label className="flex flex-col gap-1">
-        Price for the year (USD)
-        <input name="price" type="number" min={0} step="0.01" required defaultValue={contract?.price} />
-      </label>
-      <fieldset className="flex flex-col gap-1">
-        <legend>Properties covered</legend>
+      <div className="grid items-end gap-4 sm:grid-cols-3">
+        <label className="field">
+          Start date (runs for 12 months)
+          <input name="start_date" type="date" required defaultValue={contract?.start_date} />
+        </label>
+        <label className="field">
+          Visits per property per year
+          <input name="visits_per_year" type="number" min={1} max={12} required defaultValue={contract?.visits_per_year ?? 2} />
+        </label>
+        <label className="field">
+          Price for the year (USD)
+          <input name="price" type="number" min={0} step="0.01" required defaultValue={contract?.price} />
+        </label>
+      </div>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1.5 text-sm font-medium text-slate-700">Properties covered</legend>
         {properties.map((p) => (
-          <label key={p.id} className="flex gap-2">
+          <label key={p.id} className="flex items-start gap-3 rounded-lg border bg-white p-3 text-sm has-checked:border-sky-600 has-checked:bg-sky-50">
             <input type="checkbox" name="property" value={p.id} defaultChecked={covered.includes(p.id)} />
-            {p.label} ({p.address})
+            <span><strong className="font-medium">{p.label}</strong> <span className="text-slate-500">({p.address})</span></span>
           </label>
         ))}
       </fieldset>

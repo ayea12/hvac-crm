@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/action-form";
 import { Checklist, type ChecklistItem } from "@/components/checklist";
-import { Badge } from "@/components/ui";
+import { Icon } from "@/components/icons";
+import { Badge, EmptyState, PageHeader } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
-import { isId, type VisitStatus } from "@/lib/contracts";
+import { isId, shownVisitStatus, type VisitStatus } from "@/lib/contracts";
 import { formatDate, statusLabel } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { saveMyVisit, tickMine } from "../actions";
@@ -40,20 +40,31 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
   const { properties } = visit;
 
   return (
-    <div className="page max-w-md">
-      <Link href="/my-visits" className="link">Back to My Visits</Link>
-      <section className="card flex flex-col gap-1">
-        <h1 className="page-title">{properties.customers.name}</h1>
-        <p>{formatDate(visit.scheduled_date)} <Badge status={visit.status} /></p>
-        <p>{properties.label} · {properties.address}</p>
-        {properties.customers.phone && <p>Phone: <a href={`tel:${properties.customers.phone}`} className="link">{properties.customers.phone}</a></p>}
+    <div className="page max-w-2xl">
+      <PageHeader title={properties.customers.name} description={`${properties.label} · ${properties.address}`} back={{ href: "/my-visits", label: "Back to My Visits" }} />
+
+      <section className="card flex flex-col gap-3">
+        <p className="flex items-center justify-between gap-2">
+          <strong>{formatDate(visit.scheduled_date)}</strong>
+          <Badge status={shownVisitStatus(visit.status, visit.scheduled_date)} />
+        </p>
+        {properties.customers.phone && (
+          <p className="flex items-center gap-2 border-t pt-3 text-sm">
+            <Icon name="phone" className="h-4 w-4 text-slate-400" />
+            <span>Phone: <a href={`tel:${properties.customers.phone}`} className="link">{properties.customers.phone}</a></span>
+          </p>
+        )}
       </section>
 
-      <section className="card">
+      <section className="card flex flex-col gap-2">
         <h2 className="section-title">Equipment</h2>
-        <ul className="list-disc pl-5">
+        {properties.equipment.length === 0 && <EmptyState icon="equipment" title="No equipment recorded" />}
+        <ul className="divide-y">
           {properties.equipment.map((e) => (
-            <li key={e.id}>{[e.type, e.brand, e.model, e.serial_number].filter(Boolean).join(" · ")}</li>
+            <li key={e.id} className="flex items-start gap-2 py-2.5 text-sm">
+              <Icon name="equipment" className="mt-0.5 h-4 w-4 text-slate-400" />
+              {[e.type, e.brand, e.model, e.serial_number].filter(Boolean).join(" · ")}
+            </li>
           ))}
         </ul>
       </section>
@@ -63,20 +74,23 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
         <Checklist items={visit.visit_checklist_items} tick={(itemId, done) => tickMine.bind(null, itemId, done)} />
       </section>
 
-      <ActionForm key={[visit.status, visit.notes].join()} action={saveMyVisit.bind(null, visit.id)} submitLabel="Save">
-        <label className="flex flex-col gap-1">
-          Status
-          <select name="status" defaultValue={visit.status}>
-            <option value="scheduled">{statusLabel("scheduled")}</option>
-            <option value="completed">{statusLabel("completed")}</option>
-            <option value="missed">{statusLabel("missed")}</option>
-          </select>
-        </label>
-        <label className="flex flex-col gap-1">
-          Notes
-          <textarea name="notes" maxLength={2000} defaultValue={visit.notes ?? ""} />
-        </label>
-      </ActionForm>
+      <section className="card flex flex-col gap-3">
+        <h2 className="section-title">Update visit</h2>
+        <ActionForm key={[visit.status, visit.notes].join()} action={saveMyVisit.bind(null, visit.id)} submitLabel="Save">
+          <label className="field">
+            Status
+            <select name="status" defaultValue={visit.status}>
+              <option value="scheduled">{statusLabel("scheduled")}</option>
+              <option value="completed">{statusLabel("completed")}</option>
+              <option value="missed">{statusLabel("missed")}</option>
+            </select>
+          </label>
+          <label className="field">
+            Notes
+            <textarea name="notes" maxLength={2000} defaultValue={visit.notes ?? ""} />
+          </label>
+        </ActionForm>
+      </section>
     </div>
   );
 }

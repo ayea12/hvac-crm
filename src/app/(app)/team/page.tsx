@@ -1,3 +1,4 @@
+import { Avatar, PageHeader } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
@@ -13,23 +14,24 @@ export default async function TeamPage() {
 
   return (
     <div className="page">
-      <h1 className="page-title">Team</h1>
+      <PageHeader title="Team" description={`${staff.length} staff members. Roles are changed in the Supabase dashboard.`} />
       <div className="table-card">
-        <table className="table">
+        <table className="table table-stack">
           <thead>
             <tr><th>Name</th><th>Role</th></tr>
           </thead>
           <tbody>
             {staff.map((person) => (
               <tr key={person.id}>
-                <td className="font-medium">{person.full_name}</td>
-                <td className="capitalize">{person.role}</td>
+                <td>
+                  <span className="flex items-center gap-3 font-medium"><Avatar name={person.full_name} />{person.full_name}</span>
+                </td>
+                <td data-label="Role" className="capitalize">{person.role}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="muted">Roles are changed in the Supabase dashboard.</p>
     </div>
   );
 }

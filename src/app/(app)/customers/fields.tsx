@@ -3,7 +3,7 @@ function Field({ label, name, value, required, type = "text" }: {
   label: string; name: string; value?: string | null; required?: boolean; type?: string;
 }) {
   return (
-    <label className="flex flex-col gap-1">
+    <label className="field">
       {label}
       <input name={name} type={type} required={required} defaultValue={value ?? ""} />
     </label>
@@ -16,9 +16,9 @@ export type Property = { id: string; label: string; address: string; equipment: 
 
 export function CustomerFields({ customer }: { customer?: Customer }) {
   return (
-    <>
+    <div className="grid gap-4 sm:grid-cols-2">
       <Field label="Name" name="name" value={customer?.name} required />
-      <label className="flex flex-col gap-1">
+      <label className="field">
         Type
         <select name="type" defaultValue={customer?.type ?? "home"}>
           <option value="home">Home</option>
@@ -27,30 +27,30 @@ export function CustomerFields({ customer }: { customer?: Customer }) {
       </label>
       <Field label="Email" name="email" type="email" value={customer?.email} />
       <Field label="Phone" name="phone" value={customer?.phone} />
-      <label className="flex flex-col gap-1">
+      <label className="field sm:col-span-2">
         Notes
         <textarea name="notes" defaultValue={customer?.notes ?? ""} />
       </label>
-    </>
+    </div>
   );
 }
 
 export function PropertyFields({ property }: { property?: Property }) {
   return (
-    <>
+    <div className="grid gap-4 sm:grid-cols-2">
       <Field label="Label (e.g. Main shop)" name="label" value={property?.label} required />
       <Field label="Address" name="address" value={property?.address} required />
-    </>
+    </div>
   );
 }
 
 export function EquipmentFields({ equipment }: { equipment?: Equipment }) {
   return (
-    <>
+    <div className="grid gap-4 sm:grid-cols-2">
       <Field label="Type (e.g. Boiler)" name="type" value={equipment?.type} required />
       <Field label="Brand" name="brand" value={equipment?.brand} />
       <Field label="Model" name="model" value={equipment?.model} />
       <Field label="Serial number" name="serial_number" value={equipment?.serial_number} />
-    </>
+    </div>
   );
 }

@@ -120,13 +120,13 @@ export default async function DashboardPage() {
         {upcoming.length === 0 ? (
           <EmptyState icon="schedule" title="No visits in the next 30 days" hint="Visits appear here once they have a date in that window." />
         ) : (
-          <table className="table">
+          <table className="table table-stack">
             <thead>
-              <tr><th>Date</th><th>Customer</th><th className="hidden md:table-cell">Technician</th><th>Status</th></tr>
+              <tr><th>Date</th><th>Customer</th><th>Technician</th><th>Status</th></tr>
             </thead>
             <tbody>
               {upcoming.slice(0, 8).map((v) => (
-                <tr key={v.id} className="hover:bg-slate-50">
+                <tr key={v.id}>
                   <td className="whitespace-nowrap">
                     <Link href={`/schedule/${v.id}`} className="link">{formatDate(v.scheduled_date)}</Link>
                     <span className="block text-xs text-slate-500">{weekday(v.scheduled_date)}</span>
@@ -134,16 +134,15 @@ export default async function DashboardPage() {
                   <td>
                     <span className="font-medium">{v.properties.customers.name}</span>
                     <span className="block text-xs text-slate-500">{v.properties.label}</span>
-                    <span className="block text-xs text-slate-500 md:hidden">{v.profiles?.full_name ?? "Nobody yet"}</span>
                   </td>
-                  <td className="hidden md:table-cell">
+                  <td data-label="Technician">
                     {v.profiles ? (
                       <span className="flex items-center gap-2 whitespace-nowrap"><Avatar name={v.profiles.full_name} />{v.profiles.full_name}</span>
                     ) : (
                       <span className="muted">Nobody yet</span>
                     )}
                   </td>
-                  <td><Badge status={shownVisitStatus(v.status, v.scheduled_date)} /></td>
+                  <td data-label="Status"><Badge status={shownVisitStatus(v.status, v.scheduled_date)} /></td>
                 </tr>
               ))}
             </tbody>
