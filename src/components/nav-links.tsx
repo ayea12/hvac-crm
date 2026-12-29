@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Icon, type IconName } from "@/components/icons";
+import { LinkPending } from "@/components/link-pending";
 
 // Runs in the browser so it can highlight the page you are on.
 export function NavLinks({ items }: { items: { slug: string; label: string }[] }) {
@@ -20,6 +21,7 @@ export function NavLinks({ items }: { items: { slug: string; label: string }[] }
           >
             <Icon name={item.slug as IconName} className={`h-[18px] w-[18px] ${on ? "text-sky-300" : ""}`} />
             {item.label}
+            <LinkPending />
           </Link>
         );
       })}
