@@ -20,7 +20,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         <div className="flex items-center justify-between gap-3 md:mt-auto md:flex-col md:items-stretch md:border-t md:pt-4">
           <div className="text-sm">
             <p className="font-medium">{user.fullName}</p>
-            <p className="text-slate-500">{user.role}</p>
+            <p className="capitalize text-slate-500">{user.role}</p>
           </div>
           <form action={signOut}>
             <button className="btn btn-secondary w-full">Sign out</button>

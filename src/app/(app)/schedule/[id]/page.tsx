@@ -4,6 +4,7 @@ import { ActionForm } from "@/components/action-form";
 import { Checklist, type ChecklistItem } from "@/components/checklist";
 import { requireRole } from "@/lib/auth";
 import { isId, type VisitStatus } from "@/lib/contracts";
+import { statusLabel } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { saveVisit, tickAsStaff } from "../actions";
 
@@ -70,10 +71,10 @@ export default async function StaffVisitPage({ params }: PageProps<"/schedule/[i
             <label className="flex flex-col gap-1">
               Status
               <select name="status" defaultValue={visit.status}>
-                <option value="planned">planned</option>
-                <option value="scheduled">scheduled</option>
-                <option value="completed">completed</option>
-                <option value="missed">missed</option>
+                <option value="planned">{statusLabel("planned")}</option>
+                <option value="scheduled">{statusLabel("scheduled")}</option>
+                <option value="completed">{statusLabel("completed")}</option>
+                <option value="missed">{statusLabel("missed")}</option>
               </select>
             </label>
             <label className="flex flex-col gap-1">

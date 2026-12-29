@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { money, shownVisitStatus, today, type VisitStatus } from "@/lib/contracts";
 import { daysUntil, loadRenewals } from "@/lib/renewals";
+import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
 type Visit = {
@@ -106,7 +107,7 @@ export default async function DashboardPage() {
             <tbody>
               {upcoming.slice(0, 8).map((v) => (
                 <tr key={v.id}>
-                  <td className="whitespace-nowrap"><Link href={`/schedule/${v.id}`} className="link">{v.scheduled_date}</Link></td>
+                  <td className="whitespace-nowrap"><Link href={`/schedule/${v.id}`} className="link">{formatDate(v.scheduled_date)}</Link></td>
                   <td>{v.properties.customers.name}</td>
                   <td className="hidden sm:table-cell">{v.properties.label}</td>
                   <td className="hidden sm:table-cell">{v.profiles?.full_name ?? <span className="muted">Nobody yet</span>}</td>

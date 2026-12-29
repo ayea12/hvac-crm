@@ -4,6 +4,7 @@ import { ActionForm } from "@/components/action-form";
 import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { money, shownStatus, type ContractStatus } from "@/lib/contracts";
+import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { addRecord, deleteRecord, updateRecord } from "../actions";
 import { CustomerFields, EquipmentFields, PropertyFields, type Customer, type Property } from "../fields";
@@ -64,7 +65,7 @@ export default async function CustomerPage({ params }: PageProps<"/customers/[id
           {contracts.map((k) => (
             <li key={k.id}>
               <Link href={`/contracts/${k.id}`} className="link">
-                {k.start_date} to {k.end_date}
+                {formatDate(k.start_date)} to {formatDate(k.end_date)}
               </Link>
               {" "}<Badge status={shownStatus(k.status as ContractStatus, k.end_date)} /> {money(k.price)}
             </li>

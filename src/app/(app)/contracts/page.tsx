@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Badge, Tabs } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { money, shownStatus, type ContractStatus } from "@/lib/contracts";
+import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
 const filters = ["all", "draft", "active", "expired", "cancelled"];
@@ -45,7 +46,7 @@ export default async function ContractsPage({ searchParams }: PageProps<"/contra
                     </Link>
                   </td>
                   <td><Badge status={c.shown} /></td>
-                  <td className="whitespace-nowrap">{c.start_date} to {c.end_date}</td>
+                  <td className="whitespace-nowrap">{formatDate(c.start_date)} to {formatDate(c.end_date)}</td>
                   <td>{money(c.price)}</td>
                 </tr>
               ))}

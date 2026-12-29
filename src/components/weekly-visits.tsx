@@ -1,4 +1,5 @@
 import { today, type VisitStatus } from "@/lib/contracts";
+import { formatDate, formatDay } from "@/lib/format";
 
 // Order and colours were checked for colour-blind readability.
 const series = [
@@ -11,7 +12,6 @@ const series = [
 type Key = (typeof series)[number]["key"];
 
 const DAY = 86_400_000;
-const short = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
 function category(status: VisitStatus, date: string): Key | null {
   if (status === "completed" || status === "missed") return status;
@@ -33,7 +33,8 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
       if (kind && time >= start && time < start + 7 * DAY) counts[kind]++;
     }
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
-    return { label: short.format(start), current: i === 6, counts, total };
+    const iso = new Date(start).toISOString().slice(0, 10);
+    return { label: formatDay(iso), date: formatDate(iso), current: i === 6, counts, total };
   });
   const top = Math.max(4, Math.ceil(Math.max(...weeks.map((w) => w.total)) / 4) * 4);
 
@@ -59,7 +60,7 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
             <div
               key={w.label}
               tabIndex={0}
-              aria-label={`Week of ${w.label}: ${w.total} visits`}
+              aria-label={`Week of ${w.date}: ${w.total} visits`}
               className="group relative flex flex-1 flex-col-reverse items-center gap-[2px] hover:bg-slate-50 focus:bg-slate-50"
             >
               {series.filter((s) => w.counts[s.key] > 0).map((s) => (
@@ -71,7 +72,7 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
               ))}
               {/* Details shown when you point at, or tab to, a week. */}
               <div className={`pointer-events-none absolute top-0 z-10 hidden w-36 rounded-lg border bg-white p-2 text-xs shadow-lg group-hover:block group-focus:block ${i < 6 ? "left-0" : "right-0"}`}>
-                <p className="font-semibold">Week of {w.label}</p>
+                <p className="font-semibold">Week of {w.date}</p>
                 {w.total === 0 && <p>No visits</p>}
                 {series.filter((s) => w.counts[s.key] > 0).map((s) => (
                   <p key={s.key}>{s.label}: {w.counts[s.key]}</p>
@@ -99,7 +100,7 @@ export function WeeklyVisits({ visits }: { visits: { scheduled_date: string; sta
             </thead>
             <tbody>
               {weeks.map((w) => (
-                <tr key={w.label}><td>{w.label}</td>{series.map((s) => <td key={s.key}>{w.counts[s.key]}</td>)}</tr>
+                <tr key={w.label}><td className="whitespace-nowrap">{w.date}</td>{series.map((s) => <td key={s.key}>{w.counts[s.key]}</td>)}</tr>
               ))}
             </tbody>
           </table>

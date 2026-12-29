@@ -5,6 +5,7 @@ import { Checklist, type ChecklistItem } from "@/components/checklist";
 import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { isId, type VisitStatus } from "@/lib/contracts";
+import { formatDate, statusLabel } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import { saveMyVisit, tickMine } from "../actions";
 
@@ -39,11 +40,11 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
   const { properties } = visit;
 
   return (
-    <div className="page mx-auto w-full max-w-md md:mx-0">
+    <div className="page max-w-md">
       <Link href="/my-visits" className="link">Back to My Visits</Link>
       <section className="card flex flex-col gap-1">
         <h1 className="page-title">{properties.customers.name}</h1>
-        <p>{visit.scheduled_date} <Badge status={visit.status} /></p>
+        <p>{formatDate(visit.scheduled_date)} <Badge status={visit.status} /></p>
         <p>{properties.label} · {properties.address}</p>
         {properties.customers.phone && <p>Phone: <a href={`tel:${properties.customers.phone}`} className="link">{properties.customers.phone}</a></p>}
       </section>
@@ -66,9 +67,9 @@ export default async function MyVisitPage({ params }: PageProps<"/my-visits/[id]
         <label className="flex flex-col gap-1">
           Status
           <select name="status" defaultValue={visit.status}>
-            <option value="scheduled">scheduled</option>
-            <option value="completed">completed</option>
-            <option value="missed">missed</option>
+            <option value="scheduled">{statusLabel("scheduled")}</option>
+            <option value="completed">{statusLabel("completed")}</option>
+            <option value="missed">{statusLabel("missed")}</option>
           </select>
         </label>
         <label className="flex flex-col gap-1">

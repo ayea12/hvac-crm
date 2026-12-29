@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Badge } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { shownVisitStatus, type VisitStatus } from "@/lib/contracts";
+import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
 type Row = {
@@ -19,7 +20,7 @@ function List({ title, visits }: { title: string; visits: Row[] }) {
       {visits.map((v) => (
         <Link key={v.id} href={`/my-visits/${v.id}`} className="card flex flex-col gap-1 active:bg-blue-50">
           <span className="flex items-center justify-between gap-2">
-            <strong>{v.scheduled_date}</strong>
+            <strong>{formatDate(v.scheduled_date)}</strong>
             <Badge status={shownVisitStatus(v.status, v.scheduled_date)} />
           </span>
           <span className="font-medium">{v.properties.customers.name}</span>
@@ -42,7 +43,7 @@ export default async function MyVisitsPage() {
   const visits = data as unknown as Row[];
 
   return (
-    <div className="page mx-auto w-full max-w-md md:mx-0">
+    <div className="page max-w-md">
       <h1 className="page-title">My Visits</h1>
       <List title="To do" visits={visits.filter((v) => v.status === "scheduled")} />
       <List title="Finished" visits={visits.filter((v) => v.status !== "scheduled").reverse()} />

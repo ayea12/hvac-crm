@@ -3,6 +3,7 @@ import { RenewalButtons } from "@/components/renewal-buttons";
 import { requireRole } from "@/lib/auth";
 import { money } from "@/lib/contracts";
 import { groups, loadRenewals } from "@/lib/renewals";
+import { formatDate } from "@/lib/format";
 
 export default async function RenewalsPage() {
   await requireRole(["admin", "office"]);
@@ -20,7 +21,7 @@ export default async function RenewalsPage() {
               <div key={c.id} className="card flex flex-col gap-3">
                 <p>
                   <Link href={`/contracts/${c.id}`} className="link">{c.customers.name}</Link>
-                  <span className="opacity-70"> · ends {c.end_date} · {money(c.price)}{c.state === "draft started" && " · draft started"}</span>
+                  <span className="opacity-70"> · ends {formatDate(c.end_date)} · {money(c.price)}{c.state === "draft started" && " · Draft started"}</span>
                 </p>
                 <RenewalButtons id={c.id} />
               </div>
@@ -33,7 +34,7 @@ export default async function RenewalsPage() {
         {lost.map((c) => (
           <p key={c.id}>
             <Link href={`/contracts/${c.id}`} className="link">{c.customers.name}</Link>
-            <span className="opacity-70"> · {c.lost_on} · {c.lost_reason}</span>
+            <span className="opacity-70"> · {c.lost_on && formatDate(c.lost_on)} · {c.lost_reason}</span>
           </p>
         ))}
       </section>

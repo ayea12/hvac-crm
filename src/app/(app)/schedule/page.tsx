@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Badge, Tabs } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { shownVisitStatus, type VisitStatus } from "@/lib/contracts";
+import { formatDate } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 
 const views = {
@@ -46,7 +47,7 @@ export default async function SchedulePage({ searchParams }: PageProps<"/schedul
             <tbody>
               {visits.map((v) => (
                 <tr key={v.id}>
-                  <td className="whitespace-nowrap"><Link href={`/schedule/${v.id}`} className="link">{v.scheduled_date}</Link></td>
+                  <td className="whitespace-nowrap"><Link href={`/schedule/${v.id}`} className="link">{formatDate(v.scheduled_date)}</Link></td>
                   <td><Link href={`/schedule/${v.id}`} className="link">{v.properties.customers.name}</Link></td>
                   <td className="hidden sm:table-cell">{v.properties.label}</td>
                   <td className="hidden sm:table-cell">{v.profiles?.full_name ?? <span className="muted">Nobody assigned</span>}</td>

@@ -20,7 +20,7 @@
 
 /* Reusable looks, so every page matches. */
 @layer components {
-  .page { @apply flex max-w-6xl flex-col gap-6; }
+  .page { @apply mx-auto flex w-full max-w-7xl flex-col gap-6; }
   .page-title { @apply text-2xl font-semibold tracking-tight; }
   .section-title { @apply text-base font-semibold; }
   .muted { @apply text-sm text-slate-500; }

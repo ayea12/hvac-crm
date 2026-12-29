@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { statusLabel } from "@/lib/format";
 
 const tones: Record<string, string> = {
   active: "bg-green-50 text-green-800",
@@ -16,7 +17,7 @@ const tones: Record<string, string> = {
 export function Badge({ status }: { status: string }) {
   return (
     <span className={`inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium ${tones[status] ?? "bg-slate-100 text-slate-700"}`}>
-      {status}
+      {statusLabel(status)}
     </span>
   );
 }
