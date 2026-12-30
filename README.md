@@ -6,7 +6,8 @@ are coming up.
 
 **This is a portfolio project. Every customer, person and number in it is invented.**
 
-Demo login available on request.
+Demo login available on request.\
+Contact me on [LinkedIn](https://www.linkedin.com/in/ayesha-fatima-0379aa223/)
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
@@ -18,6 +19,7 @@ Demo login available on request.
 - **Renewals** grouped by how soon they end, with "renew" and "mark as lost"
 - **My Visits**, a phone-friendly view where technicians tick a checklist and add notes
 - **Dashboard** with key numbers, visits per week and work per technician
+- **Search, filters and pagination** to find records in long lists
 
 ## Who can do what
 
@@ -48,6 +50,11 @@ Demo login available on request.
 
 Next.js (App Router), React, TypeScript, Tailwind CSS and Supabase (database and
 login).
+
+## How I built it
+
+I built this with Claude Code. I chose the features, reviewed the plans, ran the
+database scripts in Supabase and checked the results.
 
 ## How the data is protected
 
