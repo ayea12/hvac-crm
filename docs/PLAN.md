@@ -50,4 +50,4 @@ Login, Dashboard, Customers, Customer details, Contracts, Contract details, Sche
 - [x] 3. Contracts and automatic visit creation
 - [x] 4. Schedule and My Visits
 - [x] 5. Renewals and dashboard
-- [ ] 6. Demo reset, access tests, deploy
+- [x] 6. Demo reset, access tests, deploy
